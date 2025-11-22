@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tour Packages - ExploreWorld Travel Agency</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">ExploreWorld</h1>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="packages.html" class="active">Packages</a></li>
+                <li><a href="booking.html">Book Now</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="about.html">About Us</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Packages Section -->
+    <section class="packages">
+        <div class="container">
+            <h2>Our Tour Packages</h2>
+            <p>Choose from our carefully curated selection of premium travel packages designed to offer you the best experiences at competitive prices.</p>
+            
+            <div class="packages-controls">
+                <button id="sortPriceBtn" class="btn btn-secondary">Sort by Price</button>
+                <button id="filterSeasonBtn" class="btn btn-secondary">Filter by Season</button>
+                <select id="seasonFilter">
+                    <option value="all">All Seasons</option>
+                    <option value="summer">Summer</option>
+                    <option value="winter">Winter</option>
+                    <option value="monsoon">Monsoon</option>
+                </select>
+            </div>
+            
+            <table class="packages-table" id="packagesTable">
+                <thead>
+                    <tr>
+                        <th>Package Name</th>
+                        <th>Destination</th>
+                        <th>Duration</th>
+                        <th>Season</th>
+                        <th>Base Price</th>
+                        <th>Final Price</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="packagesTableBody">
+                    <!-- Table will be populated by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ExploreWorld Travel Agency</h3>
+                    <p>Making your travel dreams come true since 2010.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="packages.html">Tour Packages</a></li>
+                        <li><a href="booking.html">Book Now</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <p>📞 +1 (555) 123-4567</p>
+                    <p>📧 info@exploreworld.com</p>
+                    <p>📍 123 Travel Street, Adventure City</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 ExploreWorld Travel Agency. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

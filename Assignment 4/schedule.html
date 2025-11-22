@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Schedule & Results - College Fest 2025</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header id="main-header">
+    <div class="header-content">
+      <h1 class="gradient-text">College Fest 2025</h1>
+      <p class="event-date"><strong>Date:</strong> October 15 - 18, 2025</p>
+    </div>
+    <div class="header-decoration"></div>
+  </header>
+
+  <nav class="main-navigation">
+    <div class="nav-container">
+      <ul class="nav-list">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="events.html" class="nav-link">Events</a></li>
+        <li><a href="schedule.html" class="nav-link active">Schedule / Results</a></li>
+        <li><a href="registration.html" class="nav-link">Register</a></li>
+        <li><a href="gallery.html" class="nav-link">Photo Gallery</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <!-- Audio Welcome Message -->
+    <section class="audio-section">
+      <div class="audio-container">
+        <h2>🎵 Welcome Message from Our Director</h2>
+        <p>Listen to our director's inspiring message about College Fest 2025!</p>
+        <div class="audio-player">
+          <audio controls preload="metadata" id="welcomeAudio">
+            <source src="audio/background.mp3" type="audio/mpeg">
+            <source src="audio/background.ogg" type="audio/ogg">
+            <p>Your browser doesn't support HTML5 audio. 
+               <a href="audio/background.mp3" download>Download the message</a> instead.</p>
+          </audio>
+          <div class="audio-controls-custom">
+            <button class="control-btn" onclick="togglePlayback()" id="playPauseBtn">▶️ Play</button>
+            <button class="control-btn" onclick="restartAudio()">🔄 Restart</button>
+            <div class="volume-control">
+              <label for="volume">🔊 Volume:</label>
+              <input type="range" id="volume" min="0" max="1" step="0.1" value="1" onchange="setVolume()">
+            </div>
+          </div>
+        </div>
+        <div class="audio-transcript">
+          <button class="transcript-toggle" onclick="toggleTranscript()">📝 Show/Hide Transcript</button>
+          <div class="transcript-content" id="transcript" style="display: none;">
+            <p>"Dear students, welcome to College Fest 2025! This year's festival promises to be our most exciting yet, 
+            with innovative technical competitions, spectacular cultural performances, and countless opportunities 
+            to learn, grow, and create lasting memories. Whether you're a participant, volunteer, or spectator, 
+            you're part of something special. Let's make this festival unforgettable!"</p>
+            <p class="transcript-speaker">- Director, College Fest 2025</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <h1>Event Schedule & Results</h1>
+    <p>Here's the complete schedule for College Fest 2025. All times are in IST (Indian Standard Time).</p>
+    
+    <!-- Schedule Tables -->
+    <section class="schedule-section">
+      <div class="schedule-container">
+        <table class="schedule-table">
+          <caption>📅 Day 1 - October 15, 2025 (Friday)</caption>
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Event</th>
+              <th>Venue</th>
+              <th>Category</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>9:00 AM</td>
+              <td>Inauguration Ceremony</td>
+              <td>Main Auditorium</td>
+              <td>Ceremony</td>
+            </tr>
+            <tr>
+              <td>10:00 AM</td>
+              <td>Hackathon Kickoff</td>
+              <td>Computer Lab</td>
+              <td>Technical</td>
+            </tr>
+            <tr>
+              <td>2:00 PM</td>
+              <td>Quiz Competition</td>
+              <td>Classroom 101</td>
+              <td>Technical</td>
+            </tr>
+            <tr>
+              <td>4:00 PM</td>
+              <td>Thapar Food Fest</td>
+              <td>Open Ground</td>
+              <td>Cultural</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <table class="schedule-table">
+          <caption>📅 Day 2 - October 16, 2025 (Saturday)</caption>
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Event</th>
+              <th>Venue</th>
+              <th>Category</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>10:00 AM</td>
+              <td>Makeathon</td>
+              <td>Tech Hub</td>
+              <td>Technical</td>
+            </tr>
+            <tr>
+              <td>1:00 PM</td>
+              <td>Saturnalia</td>
+              <td>Main Auditorium</td>
+              <td>Cultural</td>
+            </tr>
+            <tr>
+              <td>3:00 PM</td>
+              <td>Treasure Hunt</td>
+              <td>Campus</td>
+              <td>Cultural</td>
+            </tr>
+            <tr>
+              <td>5:00 PM</td>
+              <td>Tech Talk</td>
+              <td>Seminar Hall</td>
+              <td>Technical</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <table class="schedule-table">
+          <caption>📅 Day 3 - October 17, 2025 (Sunday)</caption>
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Event</th>
+              <th>Venue</th>
+              <th>Category</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>11:00 AM</td>
+              <td>Mudra Dance Competition</td>
+              <td>Open Air Theatre</td>
+              <td>Cultural</td>
+            </tr>
+            <tr>
+              <td>2:00 PM</td>
+              <td>Hackathon Finals</td>
+              <td>Computer Lab</td>
+              <td>Technical</td>
+            </tr>
+            <tr>
+              <td>4:00 PM</td>
+              <td>Cultural Evening</td>
+              <td>Main Auditorium</td>
+              <td>Cultural</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <table class="schedule-table">
+          <caption>📅 Day 4 - October 18, 2025 (Monday)</caption>
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Event</th>
+              <th>Venue</th>
+              <th>Category</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>10:00 AM</td>
+              <td>Final Presentations</td>
+              <td>Main Auditorium</td>
+              <td>Technical</td>
+            </tr>
+            <tr>
+              <td>3:00 PM</td>
+              <td>Prize Distribution</td>
+              <td>Main Auditorium</td>
+              <td>Ceremony</td>
+            </tr>
+            <tr>
+              <td>5:00 PM</td>
+              <td>Closing Ceremony</td>
+              <td>Main Auditorium</td>
+              <td>Ceremony</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Results Section -->
+    <section class="results-section">
+      <h2>Event Results</h2>
+      <div class="results-container">
+        <table class="results-table">
+          <caption>🏆 Technical Events Results</caption>
+          <thead>
+            <tr>
+              <th>Event</th>
+              <th>Winner</th>
+              <th>College</th>
+              <th>Position</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Hackathon</td>
+              <td>Team Innovators</td>
+              <td>ABC College</td>
+              <td>1st</td>
+            </tr>
+            <tr>
+              <td>Quiz Competition</td>
+              <td>Brain Busters</td>
+              <td>XYZ University</td>
+              <td>1st</td>
+            </tr>
+            <tr>
+              <td>Makeathon</td>
+              <td>Code Creators</td>
+              <td>Tech Institute</td>
+              <td>1st</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <table class="results-table">
+          <caption>🎭 Cultural Events Results</caption>
+          <thead>
+            <tr>
+              <th>Event</th>
+              <th>Winner</th>
+              <th>College</th>
+              <th>Position</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Thapar Food Fest</td>
+              <td>Foodies United</td>
+              <td>Culinary College</td>
+              <td>1st</td>
+            </tr>
+            <tr>
+              <td>Saturnalia</td>
+              <td>Star Performers</td>
+              <td>Arts Academy</td>
+              <td>1st</td>
+            </tr>
+            <tr>
+              <td>Mudra</td>
+              <td>Dance Divas</td>
+              <td>Dance Institute</td>
+              <td>1st</td>
+            </tr>
+            <tr>
+              <td>Treasure Hunt</td>
+              <td>Hunt Masters</td>
+              <td>Adventure College</td>
+              <td>1st</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="main-footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>College Fest 2025</h3>
+        <p>Innovation • Culture • Excellence</p>
+      </div>
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="events.html">Events</a></li>
+          <li><a href="schedule.html">Schedule</a></li>
+          <li><a href="registration.html">Register</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Follow Us</h3>
+        <div class="social-links">
+          <a href="#" class="social-link" aria-label="Facebook">📘</a>
+          <a href="#" class="social-link" aria-label="Instagram">📷</a>
+          <a href="#" class="social-link" aria-label="Twitter">🐦</a>
+          <a href="#" class="social-link" aria-label="LinkedIn">💼</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 College Fest. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Audio player functionality
+    let audio = document.getElementById('welcomeAudio');
+    let playPauseBtn = document.getElementById('playPauseBtn');
+
+    function togglePlayback() {
+      if (audio.paused) {
+        audio.play();
+        playPauseBtn.textContent = '⏸️ Pause';
+        playPauseBtn.classList.add('playing');
+      } else {
+        audio.pause();
+        playPauseBtn.textContent = '▶️ Play';
+        playPauseBtn.classList.remove('playing');
+      }
+    }
+
+    function restartAudio() {
+      audio.currentTime = 0;
+      if (audio.paused) {
+        togglePlayback();
+      }
+    }
+
+    function setVolume() {
+      audio.volume = document.getElementById('volume').value;
+    }
+
+    function toggleTranscript() {
+      const transcript = document.getElementById('transcript');
+      transcript.style.display = transcript.style.display === 'none' ? 'block' : 'none';
+    }
+
+    // Audio event listeners
+    audio.addEventListener('ended', () => {
+      playPauseBtn.textContent = '▶️ Play';
+      playPauseBtn.classList.remove('playing');
+    });
+
+    audio.addEventListener('play', () => {
+      playPauseBtn.textContent = '⏸️ Pause';
+      playPauseBtn.classList.add('playing');
+    });
+
+    audio.addEventListener('pause', () => {
+      playPauseBtn.textContent = '▶️ Play';
+      playPauseBtn.classList.remove('playing');
+    });
+  </script>
+</body>
+</html>

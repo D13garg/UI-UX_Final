@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>To-Do List</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        #taskForm {
+            margin-bottom: 20px;
+        }
+
+        input, textarea, button {
+            padding: 8px;
+            margin: 5px 0;
+        }
+
+        .task {
+            background: #fff;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            border-left: 5px solid #4285f4;
+        }
+
+        .completed {
+            text-decoration: line-through;
+            color: gray;
+        }
+
+        .task button {
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>To-Do List</h1>
+
+    <!-- Input Form -->
+    <div id="taskForm">
+        <input type="text" id="title" placeholder="Task Title" style="width: 98%;"><br>
+        <textarea id="description" placeholder="Task Description" style="width: 98%; height: 60px;"></textarea><br>
+        <button id="addTask">Add Task</button>
+    </div>
+
+    <!-- Display Tasks -->
+    <div id="taskList"></div>
+
+    <script>
+        document.getElementById("addTask").addEventListener("click", function () {
+            const title = document.getElementById("title").value.trim();
+            const description = document.getElementById("description").value.trim();
+
+            if (title === "" || description === "") {
+                alert("Please enter both title and description!");
+                return;
+            }
+
+            createTask(title, description);
+            document.getElementById("title").value = "";
+            document.getElementById("description").value = "";
+        });
+
+        function createTask(title, description) {
+            const taskDiv = document.createElement("div");
+            taskDiv.className = "task";
+
+            // Create title & description elements
+            const taskTitle = document.createElement("h3");
+            taskTitle.textContent = title;
+
+            const taskDesc = document.createElement("p");
+            taskDesc.textContent = description;
+
+            // Buttons
+            const completeBtn = document.createElement("button");
+            completeBtn.textContent = "Mark as Completed";
+
+            const editBtn = document.createElement("button");
+            editBtn.textContent = "Edit";
+
+            const deleteBtn = document.createElement("button");
+            deleteBtn.textContent = "Delete";
+
+            // Append elements
+            taskDiv.appendChild(taskTitle);
+            taskDiv.appendChild(taskDesc);
+            taskDiv.appendChild(completeBtn);
+            taskDiv.appendChild(editBtn);
+            taskDiv.appendChild(deleteBtn);
+
+            document.getElementById("taskList").appendChild(taskDiv);
+
+            /* ----------- Button Functionalities ----------- */
+
+            // Mark completed / incomplete
+            completeBtn.addEventListener("click", function () {
+                if (taskTitle.classList.contains("completed")) {
+                    taskTitle.classList.remove("completed");
+                    taskDesc.classList.remove("completed");
+                    completeBtn.textContent = "Mark as Completed";
+                } else {
+                    taskTitle.classList.add("completed");
+                    taskDesc.classList.add("completed");
+                    completeBtn.textContent = "Mark as Incomplete";
+                }
+            });
+
+            // Delete task
+            deleteBtn.addEventListener("click", function () {
+                taskDiv.remove();
+            });
+
+            // Edit task
+            editBtn.addEventListener("click", function () {
+                if (editBtn.textContent === "Edit") {
+                    // Create editable input fields
+                    const editTitle = document.createElement("input");
+                    editTitle.value = taskTitle.textContent;
+
+                    const editDesc = document.createElement("textarea");
+                    editDesc.value = taskDesc.textContent;
+
+                    taskDiv.insertBefore(editTitle, taskTitle);
+                    taskDiv.insertBefore(editDesc, taskDesc);
+
+                    taskTitle.style.display = "none";
+                    taskDesc.style.display = "none";
+
+                    editBtn.textContent = "Save";
+                } 
+                else {
+                    // Save edited values
+                    const newTitle = taskDiv.querySelector("input").value.trim();
+                    const newDesc = taskDiv.querySelector("textarea").value.trim();
+
+                    if (newTitle === "" || newDesc === "") {
+                        alert("Fields cannot be empty!");
+                        return;
+                    }
+
+                    taskTitle.textContent = newTitle;
+                    taskDesc.textContent = newDesc;
+
+                    taskDiv.querySelector("input").remove();
+                    taskDiv.querySelector("textarea").remove();
+
+                    taskTitle.style.display = "";
+                    taskDesc.style.display = "";
+
+                    editBtn.textContent = "Edit";
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>
